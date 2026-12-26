@@ -1,41 +1,94 @@
-### Erfan Saraee — AI Engineer
+<div align="center">
 
-**AI Engineer @ Nazmaran Inc** · **B.Sc. Computer Science (5th Sem, GPA 17.5/20) @ IUST**  
-Engineering measurable LLM backends, agentic workflows, and evaluation pipelines in **Python** and **Rust (`PyO3`)** — focused on latency, token cost control, reliability, and guardrails.
+<!-- Optional: upload your LinkedIn cover as assets/banner.png in this repo and uncomment the line below -->
+<!-- <img src="./assets/banner.png" alt="Engineering Measurable LLM & Agentic Systems" width="100%" /> -->
 
-[LinkedIn](https://www.linkedin.com/in/erfan-saraee) · [Email](mailto:erfansaraee4102@gmail.com)
+<h1>Erfan Saraee</h1>
 
----
+<strong>AI Engineer @ Nazmaran Inc</strong> &nbsp;·&nbsp; <strong>B.Sc. Computer Science (5th Sem, GPA 17.5/20) @ IUST</strong>
 
-#### Production Impact — Nazmaran Inc *(Nov 2026 – Present)*
+<p>
+Engineering measurable <strong>LLM backends</strong>, <strong>agentic workflows</strong>, and <strong>evaluation pipelines</strong> in <strong>Python</strong> and <strong>Rust (<code>PyO3</code>)</strong> — focused on latency, token cost control, reliability, and guardrails.
+</p>
 
-| Area | Architecture & Engineering Change | Verified Impact *(60-case golden set)* |
-| :--- | :--- | :--- |
-| **Latency & Streaming** | SSE streaming and async concurrency for BI analytics chatbot | **-80%** TTFT · **-50%** p50 · **-25%** p95 |
-| **Cost Control** | Deterministic SQL compilation + conversation-summarizer service | **-40%** LLM token cost |
-| **Retrieval Accuracy** | Neo4j knowledge graph combined with RAG query workflow | **+30%** analytical answer accuracy |
-| **Systems & Evals** | Deployed Rust extension (`PyO3`, `maturin`) for CPU-bound paths; MLflow `LLM-as-a-Judge` service | Offline A/B regression tracking (quality, latency, cost) |
+<p>
+  <a href="https://www.linkedin.com/in/erfan-saraee">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:erfansaraee4102@gmail.com">
+    <img src="https://img.shields.io/badge/Email-1E293B?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <img src="https://img.shields.io/badge/Focus-Reliability%20%26%20Guardrails-0F172A?style=flat-square" alt="Focus" />
+</p>
 
----
-
-#### Selected Public Workbenches & Prototypes
-
-| Repository | Scope | Architecture & Key Mechanisms |
-| :--- | :--- | :--- |
-| **Faultline** | Offline Agent Fault-Injection & Eval Workbench | Scripted LangGraph + mock adapters, tool-boundary fault injection (HTTP 429, timeouts, malformed/contradictory outputs), bounded retry/fallback policies, deterministic assertion scoring, recorded-tool replay with trace diffs, PII/API-key redaction before PostgreSQL persistence, OpenTelemetry spans |
-| **Aegis** | Offline Security-Triage & AST Playbook Verifier | 7-step LangGraph + FastAPI pipeline, multi-provider gateway (OpenAI, Anthropic, Gemini, vLLM, offline fallback), regex + Shannon-entropy sanitization, Python AST static verifier blocking unsafe constructs, PyTorch autoencoder + XGBoost + Isolation Forest, BM25/RRF over 7 MITRE ATT&CK techniques, simulated FastMCP tools |
+</div>
 
 ---
 
-#### Core Technical Stack
+### Production Impact — Nazmaran Inc *(Nov 2026 – Present)*
 
-| Domain | Technologies |
+<div align="center">
+
+| **-80%** | **-50% / -25%** | **-40%** | **+30%** |
+| :---: | :---: | :---: | :---: |
+| **TTFT Latency** | **End-to-End p50 / p95** | **LLM Token Cost** | **RAG + Neo4j Accuracy** |
+
+<sub>All metrics verified on a 60-case golden evaluation dataset for a BI analytics chatbot.</sub>
+
+</div>
+
+<br />
+
+- **Streaming & Concurrency:** Implemented SSE streaming and async concurrency, cutting time-to-first-token (TTFT) by **80%** and end-to-end latency by **50% (p50)** and **25% (p95)**.
+- **Cost Control:** Cut LLM token costs by **40%** by replacing redundant query-agent calls with deterministic SQL compilation and a conversation-summarizer service.
+- **Systems Performance (`Python` + `Rust`):** Ported CPU-bound backend paths (SQL parsing/compilation, chunking/tokenization, regex filtering, JSON processing, scoring) to a deployed Rust extension built with `PyO3` and `maturin`.
+- **Retrieval & Offline Evals:** Combined a `Neo4j` knowledge graph with RAG (**+30%** accuracy) and built an `MLflow` `LLM-as-a-Judge` service to run **offline A/B evaluations** tracking quality, latency, and token cost across updates.
+
+---
+
+### Selected Public Workbenches & Prototypes
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+
+#### <a href="https://github.com/ErfanSaraee/faultline">Faultline</a>
+<sub><code>Offline Evaluation Workbench</code> · <code>Nov – Dec 2026</code></sub>
+
+Offline testing harness for verifying how tool-using AI agents behave under dependency failures without calling live LLMs or external services.
+
+- **Fault Injection:** Scripted `LangGraph` + mock adapters injecting HTTP 429s, timeouts, malformed JSON, and empty/contradictory errors with bounded retry/fallback policies.
+- **Regression Gate:** Deterministic assertion scoring, recorded-tool replay with step-level trace diffs, and human-approved release checks.
+- **Observability & Privacy:** Recursive PII/API-key redaction before `PostgreSQL` persistence and `OpenTelemetry` span emission.
+
+</td>
+<td width="50%" valign="top">
+
+#### <a href="https://github.com/ErfanSaraee/aegis-autonomous-soc-platform">Aegis</a>
+<sub><code>Offline Security Prototype</code> · <code>Oct – Nov 2026</code></sub>
+
+Offline security-triage pipeline built to test guardrails against log-embedded prompt injections and unsafe generated remediation scripts.
+
+- **Guardrails & AST Verifier:** Regex + Shannon-entropy log sanitization paired with a Python AST static verifier blocking forbidden imports, `eval`/`exec`, dunder escapes, and unbounded loops.
+- **Pipeline & Gateway:** 7-step `LangGraph` + `FastAPI` workflow with a multi-provider gateway (`OpenAI`, `Anthropic`, `Gemini`, `vLLM`, offline fallback) and human approval gating.
+- **Detection & Retrieval:** `PyTorch` autoencoder (synthetic telemetry), `XGBoost`, and `Isolation Forest` with in-memory BM25/RRF over 7 MITRE ATT&CK techniques and simulated `FastMCP` tools.
+
+</td>
+</tr>
+</table>
+
+---
+
+### Engineering Stack
+
+| Lifecycle Tier | Technologies |
 | :--- | :--- |
-| **Languages** | `Python` · `Rust (PyO3, maturin)` · `SQL` · `TypeScript` |
-| **Backend & Data** | `FastAPI` · `Pydantic v2` · `Async SQLAlchemy` · `Alembic` · `PostgreSQL` · `pgvector` · `Qdrant` · `Elasticsearch` · `Neo4j` · `Redis` · `Celery` · `REST APIs` · `SSE` |
-| **LLM, RAG & Agents** | `LangGraph` · `LangChain` · `LangSmith` · `FastMCP (MCP)` · `RAG` · `Knowledge Graphs` · `LLM Evaluation` · `Offline A/B Evaluation` · `Structured Outputs` · `Tool Calling` |
-| **ML, Infra & Tools** | `PyTorch` · `XGBoost` · `Scikit-Learn` · `Pandas` · `NumPy` · `MLflow` · `OpenTelemetry` · `Docker` · `Git` · `Pytest` · `React` · `Streamlit` · `Gradio` |
+| **Languages & Systems** | `Python` · `Rust (PyO3, maturin)` · `SQL` · `TypeScript` |
+| **LLM, Agents & Serving** | `LangGraph` · `LangChain` · `LangSmith` · `FastMCP (MCP)` · `A2A` · `vLLM` · `Ollama` · `RAG` · `Knowledge Graphs` · `LLM Evaluation` · `Offline A/B Evaluation` · `Structured Outputs` · `Tool Calling` |
+| **Backend & Retrieval Data** | `FastAPI` · `Pydantic v2` · `Async SQLAlchemy` · `Alembic` · `PostgreSQL` · `pgvector` · `Qdrant` · `Elasticsearch` · `Neo4j` · `Redis` · `Celery` · `REST APIs` · `SSE` |
+| **ML, Observability & Infra** | `PyTorch` · `XGBoost` · `Scikit-Learn` · `Pandas` · `NumPy` · `MLflow` · `OpenTelemetry` · `Docker` · `Git` · `Pytest` · `React` · `Streamlit` · `Gradio` |
 
 ---
 
-Open to collaborating with engineering teams on **LLM Backends**, **Agentic AI**, and **Evaluation / Guardrail Systems** (including remote roles and international projects).
+> [!NOTE]
+> Open to collaborating with engineering teams on **LLM Backends**, **Agentic AI**, and **Evaluation / Guardrail Systems** — including remote roles and international projects. Reach out via [LinkedIn](https://www.linkedin.com/in/erfan-saraee) or [erfansaraee4102@gmail.com](mailto:erfansaraee4102@gmail.com).
